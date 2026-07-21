@@ -374,7 +374,92 @@ btn.style.setProperty("--y",y+"px");
 });
 
 });
+/*=========================================
+    CONTACT FORM
+=========================================*/
 
+const contactForm = document.querySelector(".contact-form");
+const formStatus = document.getElementById("form-status");
+
+if(contactForm){
+
+    contactForm.addEventListener("submit", async (e)=>{
+
+        e.preventDefault();
+
+
+        const submitBtn = contactForm.querySelector("button");
+
+
+        submitBtn.innerText = "Sending...";
+        submitBtn.disabled = true;
+
+
+        const formData = new FormData(contactForm);
+
+
+        try{
+
+            const response = await fetch(contactForm.action,{
+
+                method:"POST",
+
+                body:formData,
+
+                headers:{
+                    "Accept":"application/json"
+                }
+
+            });
+
+
+            if(response.ok){
+
+                if(formStatus){
+
+                    formStatus.innerHTML = "✓ Message sent successfully!";
+                    formStatus.style.color = "#22c55e";
+
+                }
+
+
+                contactForm.reset();
+
+            }
+            else{
+
+                if(formStatus){
+
+                    formStatus.innerHTML = "✗ Failed to send message.";
+                    formStatus.style.color = "#ef4444";
+
+                }
+
+            }
+
+
+        }
+        catch(error){
+
+
+            if(formStatus){
+
+                formStatus.innerHTML = "✗ Something went wrong.";
+                formStatus.style.color = "#ef4444";
+
+            }
+
+
+        }
+
+
+        submitBtn.innerText = "Send Message";
+        submitBtn.disabled = false;
+
+
+    });
+
+}
 /*=========================================
     END
 =========================================*/
